@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Garagem Vermelha – Motos à venda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#catalogo">Ir para o catálogo</a>
+<header class="top">
+<a class="logo" href="#inicio">Garagem Vermelha</a>
+<nav aria-label="Principal">
+<a href="#catalogo">Catálogo</a><a href="#comprar">Antes de comprar</a><a href="#contato">Contato</a>
+<button type="button" id="openLogin">Entrar</button>
+<button type="button" id="openA11y">Acessibilidade</button>
+</nav>
+</header>
+<main id="inicio">
+<section class="hero" aria-label="Destaques" aria-roledescription="carrossel">
+<div id="slides"></div>
+<div class="ctrl"><button type="button" id="prev" aria-label="Moto anterior">Anterior</button><div class="dots" id="dots"></div><button type="button" id="next" aria-label="Próxima moto">Próxima</button></div>
+</section>
+
+<section id="catalogo">
+<h2>Catálogo</h2>
+<p class="lead">Quatro motos revisadas e prontas para test ride. Filtre por estilo e compare as fichas técnicas.</p>
+<div role="tablist" aria-label="Filtrar por estilo" id="tabs"></div>
+<div class="grid" id="cards" role="tabpanel" aria-live="polite"></div>
+<p class="lead" style="margin-top:1.4rem">Valores de ficha técnica de fábrica, arredondados. Ano, quilometragem e preço de cada unidade são informados no atendimento.</p>
+</section>
+
+<section class="alt" id="comprar"><div>
+<h2>Antes de comprar</h2>
+<p class="lead">O que conferimos em toda moto anunciada e o que você deve pedir ao vendedor.</p>
+<div class="info">
+<div><h3>Documentação</h3><p>CRLV em dia, sem multas, sem restrições e com procedência verificada.</p></div>
+<div><h3>Histórico de revisões</h3><p>Notas e registros de óleo, pneus, relação, pastilhas e fluido de freio.</p></div>
+<div><h3>Test ride</h3><p>Agende um teste com seu equipamento: capacete, luvas e jaqueta.</p></div>
+<div><h3>Pagamento</h3><p>À vista, financiamento ou troca. Peça a simulação no contato.</p></div>
+</div></div></section>
+
+<section id="contato">
+<h2>Contato</h2>
+<p class="lead">Escolha a moto e diga quando quer vê-la. Respondemos no mesmo dia útil.</p>
+<form id="form" novalidate>
+<label>Moto de interesse<select id="fmoto" name="moto"></select></label>
+<label>Nome<input name="nome" autocomplete="name" required></label>
+<label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+<label>Mensagem<textarea name="msg" rows="4" placeholder="Ex.: quero agendar um test ride no sábado"></textarea></label>
+<button class="btn" type="submit">Enviar mensagem</button>
+<p class="ok" id="fok" role="status"></p>
+</form>
+</section>
+</main>
+<footer>
+<p><strong>Garagem Vermelha</strong> – compra e venda de motos</p>
+<p>Brasília, DF · atendimento de segunda a sábado</p>
+<p>Fotos ilustrativas; confirme os dados da unidade antes de fechar negócio.</p>
+</footer>
+
+<dialog id="login" aria-labelledby="lt">
+<h2 id="lt">Entrar</h2>
+<form id="lform" novalidate>
+<label>E-mail<input type="email" autocomplete="email" required></label>
+<label>Senha<input type="password" autocomplete="current-password" required></label>
+<div class="row"><button class="btn" type="submit">Entrar</button><button type="button" class="close">Fechar</button></div>
+<p class="ok" id="lok" role="status"></p>
+</form>
+</dialog>
+
+<dialog id="a11y" aria-labelledby="at">
+<h2 id="at">Acessibilidade</h2>
+<p>Ajuste a leitura do site. Suas escolhas valem enquanto a página estiver aberta.</p>
+<div class="row"><button type="button" data-t="light">Modo claro</button><button type="button" data-t="dark">Modo escuro</button></div>
+<div class="row"><button type="button" id="fminus">A−</button><button type="button" id="fplus">A+</button><button type="button" id="hc">Alto contraste</button></div>
+<p style="font-size:.9rem;color:var(--muted)">Contraste das cores: texto branco sobre vermelho #C8102E = 5,9:1 e texto claro sobre preto = 19:1 (ambos AA). No modo escuro o vermelho clareia para #FF4D5E (5,7:1 sobre #121212).</p>
+<div class="row"><button type="button" class="close btn">Fechar</button></div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
